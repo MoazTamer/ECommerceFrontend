@@ -1,0 +1,38 @@
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container-fluid">
+    <a class="navbar-brand" href="#">E-Commerce</a>
+    <div class="d-flex">
+      <button class="btn btn-outline-danger" (click)="logout()">Logout</button>
+    </div>
+  </div>
+</nav>
+
+<!-- Main Content -->
+<div class="container mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3>Products</h3>
+    <button class="btn btn-success" (click)="create()">New Product</button>
+  </div>
+
+  <div *ngIf="loading">Loading...</div>
+  <div *ngIf="error" class="text-danger">{{ error }}</div>
+
+  <div class="row">
+    <div class="col-md-4" *ngFor="let p of products">
+      <div class="card mb-3">
+        <img *ngIf="p.imagePath" [src]="'https://localhost:7036/' + p.imagePath" 
+          class="card-img-top" style="height:200px;object-fit:cover;">
+        <div class="card-body">
+          <h5 class="card-title">{{ p.name }}</h5>
+          <p class="card-text">{{ p.category }} — {{ p.productCode }}</p>
+          <p class="card-text"><b>{{ p.price | number:'1.2-2' }} EGP</b></p>
+          <div class="d-flex gap-2">
+            <button class="btn btn-primary btn-sm" (click)="edit(p.id)">Edit</button>
+            <button class="btn btn-danger btn-sm" (click)="delete(p.id)">Delete</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

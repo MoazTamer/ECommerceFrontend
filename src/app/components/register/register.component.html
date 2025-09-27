@@ -1,0 +1,17 @@
+<div class="container mt-4">
+  <h3>Register</h3>
+  <form (ngSubmit)="submit()">
+    <div class="mb-3">
+      <input class="form-control" [(ngModel)]="userName" name="userName" placeholder="Username" required>
+    </div>
+    <div class="mb-3">
+      <input class="form-control" [(ngModel)]="email" name="email" placeholder="Email" required>
+    </div>
+    <div class="mb-3">
+      <input type="password" class="form-control" [(ngModel)]="password" name="password" placeholder="Password" required>
+    </div>
+    <button class="btn btn-primary">Sign Up</button>
+    <div *ngIf="error" class="text-danger mt-2">{{ error }}</div>
+    <div *ngIf="success" class="text-success mt-2">{{ success }}</div>
+  </form>
+</div>
